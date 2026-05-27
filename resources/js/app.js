@@ -17,8 +17,8 @@ function initTabs() {
 
         tabButtons.forEach((btn) => {
             const isActive = btn.dataset.tab === activeKey;
-            btn.classList.toggle('bg-gold', isActive);
-            btn.classList.toggle('text-black', isActive);
+            btn.classList.toggle('bg-primary', isActive);
+            btn.classList.toggle('text-white', isActive);
             btn.classList.toggle('text-zinc-400', !isActive);
             btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
