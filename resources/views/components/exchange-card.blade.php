@@ -45,12 +45,12 @@
         <h3 class="text-lg font-bold text-white">{{ $exchange['name'] }}</h3>
 
         <div class="space-y-1">
-            <p class="text-xs font-medium text-zinc-400">Mã Giới Thiệu:</p>
+            <p class="text-xs font-medium text-zinc-400">{{ __('messages.card_referral_label') }}</p>
             <button
                 type="button"
                 class="copy-code inline-flex w-full items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-left transition hover:bg-primary/20"
                 data-code="{{ $exchange['referral_code'] }}"
-                title="Nhấn để sao chép"
+                title="{{ __('messages.card_referral_copy') }}"
             >
                 <span class="font-bold text-primary">{{ $exchange['referral_code'] }}</span>
                 <svg class="h-4 w-4 shrink-0 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -60,7 +60,7 @@
         </div>
 
         <div class="space-y-0.5">
-            <p class="text-xs font-medium text-zinc-400">Cơ Chế Hoàn Phí:</p>
+            <p class="text-xs font-medium text-zinc-400">{{ __('messages.card_refund_label') }}</p>
             <p class="text-base font-bold text-primary">{{ $exchange['refund_rate'] }}</p>
         </div>
 
@@ -71,7 +71,7 @@
                 rel="noopener noreferrer"
                 class="flex flex-1 items-center justify-center rounded-full bg-primary px-3 py-2.5 text-center text-sm font-bold text-white transition hover:bg-primary-hover"
             >
-                Đăng ký ngay
+                {{ __('messages.card_register') }}
             </a>
             @if ($exchange['guide_url'] !== '#')
                 <a
@@ -80,7 +80,7 @@
                     rel="noopener noreferrer"
                     class="flex flex-1 items-center justify-center rounded-full border border-white/20 px-3 py-2.5 text-center text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/5"
                 >
-                    Hướng dẫn
+                    {{ __('messages.card_guide') }}
                 </a>
             @endif
         </div>

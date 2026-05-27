@@ -8,7 +8,9 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $categories = config('exchanges.categories');
+        $categoryLabels = __('messages.categories');
+        $categories = is_array($categoryLabels) ? $categoryLabels : config('exchanges.categories');
+
         $exchanges = collect(config('exchanges.exchanges'))
             ->map(fn (array $exchange) => [
                 ...$exchange,

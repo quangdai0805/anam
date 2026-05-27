@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', config('app.name') . ' — Hoàn phí giao dịch')
+@section('title', config('app.name') . ' — ' . __('messages.page_title'))
 
 @section('content')
     {{-- Hero --}}
@@ -12,18 +12,17 @@
             <div class="text-center lg:text-left">
                 <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
                     <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
-                    #1 Hoàn phí giao dịch
+                    {{ __('messages.hero_badge') }}
                 </p>
 
                 <h1 class="text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl xl:text-7xl">
-                    <span class="text-white">Ngừng đốt phí.</span><br>
-                    <span class="text-primary">Hoàn phí</span>
-                    <span class="text-white"> mỗi lệnh.</span>
+                    <span class="text-white">{{ __('messages.hero_title_1') }}</span><br>
+                    <span class="text-primary">{{ __('messages.hero_title_2') }}</span>
+                    <span class="text-white">{{ __('messages.hero_title_3') }}</span>
                 </h1>
 
                 <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg lg:mx-0">
-                    Đăng ký sàn qua link giới thiệu để nhận hoàn phí lên đến
-                    <strong class="font-bold text-primary">65%</strong> — đơn giản, minh bạch, không cần tài khoản.
+                    {!! __('messages.hero_desc', ['percent' => '<strong class="font-bold text-primary">65%</strong>']) !!}
                 </p>
 
                 <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
@@ -31,7 +30,7 @@
                         href="#exchanges"
                         class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-bold text-white transition hover:bg-primary-hover sm:w-auto"
                     >
-                        Bắt đầu ngay
+                        {{ __('messages.hero_cta_start') }}
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                         </svg>
@@ -40,19 +39,18 @@
                         href="#exchanges"
                         class="inline-flex w-full items-center justify-center rounded-full border border-white/20 px-8 py-3.5 text-base font-semibold text-zinc-300 transition hover:border-white/40 hover:text-white sm:w-auto"
                     >
-                        Xem các sàn
+                        {{ __('messages.hero_cta_exchanges') }}
                     </a>
                 </div>
             </div>
 
-            {{-- Decorative side --}}
             <div class="relative hidden lg:block">
                 <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/20 via-transparent to-transparent"></div>
                 <div class="relative flex aspect-square items-center justify-center rounded-3xl border border-white/10 bg-card/50 p-12">
                     <div class="text-center">
                         <p class="text-7xl font-extrabold text-primary">65%</p>
-                        <p class="mt-2 text-lg font-semibold text-zinc-300">Hoàn phí tối đa</p>
-                        <p class="mt-4 text-sm text-zinc-500">{{ $exchanges->count() }}+ sàn hỗ trợ</p>
+                        <p class="mt-2 text-lg font-semibold text-zinc-300">{{ __('messages.hero_stat_max') }}</p>
+                        <p class="mt-4 text-sm text-zinc-500">{{ __('messages.hero_stat_exchanges', ['count' => $exchanges->count()]) }}</p>
                     </div>
                 </div>
             </div>
@@ -75,15 +73,15 @@
         <div class="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
             <div class="text-center">
                 <p class="text-3xl font-extrabold text-primary">65%</p>
-                <p class="mt-1 text-sm font-medium text-zinc-400">Hoàn phí tối đa</p>
+                <p class="mt-1 text-sm font-medium text-zinc-400">{{ __('messages.stat_max') }}</p>
             </div>
             <div class="text-center">
                 <p class="text-3xl font-extrabold text-primary">{{ $exchanges->count() }}+</p>
-                <p class="mt-1 text-sm font-medium text-zinc-400">Sàn hỗ trợ</p>
+                <p class="mt-1 text-sm font-medium text-zinc-400">{{ __('messages.stat_exchanges') }}</p>
             </div>
             <div class="text-center">
                 <p class="text-3xl font-extrabold text-primary">24/7</p>
-                <p class="mt-1 text-sm font-medium text-zinc-400">Link ref luôn sẵn sàng</p>
+                <p class="mt-1 text-sm font-medium text-zinc-400">{{ __('messages.stat_ref') }}</p>
             </div>
         </div>
     </section>
@@ -92,7 +90,7 @@
     <section id="exchanges" class="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div class="mx-auto max-w-7xl">
             <h2 class="text-center text-2xl font-extrabold sm:text-3xl lg:text-4xl">
-                Tổng hợp hoàn phí các sàn giao dịch
+                {{ __('messages.exchanges_title') }}
             </h2>
 
             <div class="mt-8 flex justify-center">
@@ -118,7 +116,7 @@
             </div>
 
             <p id="empty-state" class="mt-10 hidden text-center text-zinc-500">
-                Không có sàn trong danh mục này.
+                {{ __('messages.exchanges_empty') }}
             </p>
         </div>
     </section>
@@ -126,12 +124,14 @@
     {{-- Why choose us --}}
     <section class="border-t border-white/10 bg-card/30 px-4 py-16 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-5xl">
-            <h2 class="text-center text-2xl font-extrabold sm:text-3xl">Tại sao chọn {{ config('app.name') }}?</h2>
+            <h2 class="text-center text-2xl font-extrabold sm:text-3xl">
+                {{ __('messages.why_title', ['name' => config('app.name')]) }}
+            </h2>
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ([
-                    ['title' => 'Hoàn phí đa dạng', 'desc' => 'Hỗ trợ CEX, DEX và Forex với mức % cạnh tranh nhất.'],
-                    ['title' => 'Link ref minh bạch', 'desc' => 'Mã giới thiệu và link đăng ký rõ ràng trên từng thẻ sàn.'],
-                    ['title' => 'Đơn giản, nhanh chóng', 'desc' => 'Không cần đăng nhập — chọn sàn, sao chép mã và đăng ký ngay.'],
+                    ['title' => __('messages.why_1_title'), 'desc' => __('messages.why_1_desc')],
+                    ['title' => __('messages.why_2_title'), 'desc' => __('messages.why_2_desc')],
+                    ['title' => __('messages.why_3_title'), 'desc' => __('messages.why_3_desc')],
                 ] as $feature)
                     <div class="rounded-2xl border border-white/10 bg-surface p-6 transition hover:border-primary/30">
                         <h3 class="font-bold text-primary">{{ $feature['title'] }}</h3>
